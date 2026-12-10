@@ -1,0 +1,10 @@
+{
+  "app.name": "سوداسوق",
+  "dev.ui.title": "معاينة الأزرار",
+  "dev.ui.variant.primary": "أساسي",
+  "dev.ui.variant.secondary": "ثانوي",
+  "dev.ui.variant.ghost": "شفاف",
+  "dev.ui.state.default": "الحالة العادية",
+  "dev.ui.state.disabled": "معطل",
+  "dev.ui.state.loading": "جارٍ التحميل"
+}

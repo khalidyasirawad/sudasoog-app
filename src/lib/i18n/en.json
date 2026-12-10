@@ -1,0 +1,10 @@
+{
+  "app.name": "Sudasoog",
+  "dev.ui.title": "Button showcase",
+  "dev.ui.variant.primary": "Primary",
+  "dev.ui.variant.secondary": "Secondary",
+  "dev.ui.variant.ghost": "Ghost",
+  "dev.ui.state.default": "Default",
+  "dev.ui.state.disabled": "Disabled",
+  "dev.ui.state.loading": "Loading"
+}
