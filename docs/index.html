@@ -40,6 +40,23 @@
         color: #135caa;
       }
 
+      nav {
+        padding: 16px 20px;
+        border-radius: 8px;
+        background: #f5f7fa;
+      }
+
+      nav ul {
+        margin-bottom: 0;
+        padding-left: 20px;
+      }
+
+      .notice {
+        padding: 14px 16px;
+        border-left: 4px solid #e6a700;
+        background: #fff8e5;
+      }
+
       @media (max-width: 520px) {
         body {
           padding: 16px 12px;
@@ -55,61 +72,301 @@
     <main>
       <h1>Sudasoog Privacy Policy</h1>
       <p><strong>Effective date:</strong> December 10, 2026</p>
+      <p><strong>Policy scope:</strong> Sudasoog mobile app and this policy website.</p>
 
-      <p>
-        This policy describes the current prototype version of the Sudasoog
-        mobile app. It will be updated if later versions add accounts,
-        marketplace services, or other data-collecting features.
+      <p class="notice">
+        <strong>Important:</strong> The app currently available in this repository is a
+        prototype. Its marketplace data is sample content, and it does not connect to
+        the Supabase database schema described below. The sections labelled
+        “Planned marketplace features” explain the data categories in the project's
+        unlaunched database design; they are not a statement that the current app
+        collects that information. This policy must be revised if the released app's
+        actual behavior differs.
       </p>
 
-      <h2>Information handled by the current app</h2>
+      <nav aria-label="Contents">
+        <strong>Contents</strong>
+        <ul>
+          <li><a href="#current-app">What the current app handles</a></li>
+          <li><a href="#planned-features">Planned marketplace features</a></li>
+          <li><a href="#use">How information would be used</a></li>
+          <li><a href="#sharing">Disclosure and public information</a></li>
+          <li><a href="#location">Location and device permissions</a></li>
+          <li><a href="#retention">Retention and deletion</a></li>
+          <li><a href="#choices">Your choices and privacy requests</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#third-parties">Third-party services and this website</a></li>
+          <li><a href="#children">Children's privacy</a></li>
+          <li><a href="#changes">Changes and contact</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="current-app">1. What the current app handles</h2>
       <p>
-        The current app displays sample marketplace content included with the
-        app. It does not provide sign-in, user accounts, live listings, or
-        connected marketplace services. The app does not request access to your
-        precise or approximate location.
+        The current prototype displays sample marketplace listings, store names,
+        example locations, and demo ranking values included in the app. These are
+        examples, not information collected from users or live marketplace records.
+        The location preview is not a GPS feature.
       </p>
       <p>
-        The app stores a small setting on your device to remember whether it has
-        already requested a one-time reload while applying right-to-left
-        language layout. This setting is not sent to Sudasoog and can be removed
-        by clearing the app's storage or uninstalling the app.
+        The app has no sign-in or account creation, and the current source does not
+        submit profile details, listings, photos, messages, reviews, payments, or
+        location to a Sudasoog server. It does not include an active analytics or
+        advertising SDK, a connected payment processor, or a connected marketplace
+        backend.
+      </p>
+      <p>
+        The app stores one small flag on the device using Android/iOS application
+        storage. It records whether a one-time reload was already requested while
+        applying right-to-left layout. The flag is not an account identifier and is
+        not sent to Sudasoog. Clear the app's storage or uninstall the app to remove
+        it.
       </p>
 
-      <h2>Collection, use, and sharing</h2>
+      <h2 id="planned-features">2. Planned marketplace features and data categories</h2>
       <p>
-        In this prototype, Sudasoog does not collect personal information
-        through a connected backend, use advertising or analytics SDKs, or share
-        personal information with third parties. Android, Google Play, and any
-        configured app-update service may process technical information needed
-        to install, secure, or update the app under their own privacy policies.
+        The project's Supabase migration describes a possible future marketplace
+        backend. The migration has not, by itself, connected the current app to a
+        service. If these features are introduced, the following information may
+        be processed when a user supplies it or uses the feature:
+      </p>
+      <ul>
+        <li>
+          <strong>Account and profile:</strong> an account identifier; email address
+          associated with authentication; optional real name and phone number;
+          selected language and city; account creation and last-seen timestamps; and
+          account role (buyer, store owner, or administrator).
+        </li>
+        <li>
+          <strong>Store applications:</strong> proposed business name, city, the
+          paths to supporting documents submitted with an application, application
+          status and timestamps, administrator review notes, and the identifier of
+          the reviewer. The repository does not yet configure a document-storage
+          bucket or its access policies.
+        </li>
+        <li>
+          <strong>Store/business profile:</strong> store name, logo and cover image
+          paths, description, business phone and WhatsApp number, city, address,
+          store coordinates, opening hours, delivery availability, delivery areas,
+          delivery fee, pickup availability, verification/status information, and
+          calculated rating and response-rate information.
+        </li>
+        <li>
+          <strong>Product listings:</strong> title, description, category, price and
+          currency, condition, stock status, images, user-supplied product
+          attributes, listing status, creation/update/expiry times, and any
+          promotion or boost level.
+        </li>
+        <li>
+          <strong>Saved activity and preferences:</strong> favorite products,
+          followed stores, saved search terms and filters, and whether notifications
+          for a saved search are enabled.
+        </li>
+        <li>
+          <strong>Messages and conversations:</strong> the buyer and store involved,
+          an optional related product, message text, sender, creation time, and
+          whether and when a message was marked as read.
+        </li>
+        <li>
+          <strong>Reviews and reports:</strong> review rating and text, the store
+          reviewed and account associated with the review; and reports containing
+          reporter account, reported item or account, reason, status, and resolution
+          time.
+        </li>
+        <li>
+          <strong>Usage events and analytics:</strong> an account identifier or
+          anonymous identifier; event type (such as product view, search, favorite,
+          contact/call, WhatsApp, chat, directions, review, or marking an item
+          sold); related product, store, or category; search query; event time; and
+          optional time spent on a product. Daily store summaries are designed to
+          count product views, saves, contacts, and directions. These are planned
+          event fields, not active telemetry in the current prototype.
+        </li>
+        <li>
+          <strong>Payments and store credits:</strong> for a planned store-owner
+          payment submission, the store, payment method label, amount, receipt image
+          path, status, timestamps, and administrator confirmation. A credit ledger
+          is designed to record store, amount, transaction type (purchase, spend,
+          or refund), reference, and time. The migration does not specify a payment
+          processor or card-processing integration, and does not define card-number
+          fields.
+        </li>
+        <li>
+          <strong>Notifications and promotions:</strong> notification type, related
+          payload, creation/read timestamps; and the content, images, links, and
+          scheduling of promotional banners. The migration does not define a
+          device push-token field.
+        </li>
+      </ul>
+      <p>
+        The planned schema does not define collection of a user's device GPS
+        location, contacts, microphone, or camera. It does include a business
+        location for stores. Photos or documents selected and submitted by a user
+        may contain information visible in those files.
       </p>
 
-      <h2>Data retention and deletion</h2>
+      <h2 id="use">3. How information would be used</h2>
       <p>
-        The app's local setting remains on your device until you clear the app's
-        storage or uninstall the app. The current version does not create an
-        account or store personal information on Sudasoog servers, so there is
-        no server-side account or personal data to request deletion for.
+        If the planned backend features are launched, the listed information would
+        be used as needed to create and secure accounts; display and manage stores
+        and listings; review store applications; let buyers and stores communicate;
+        save searches and favorites; provide reviews, reports, and notifications;
+        administer submitted payments, credits, and promotions; protect the
+        marketplace and investigate abuse; and produce operational or store-level
+        statistics. Search and interaction events could also support feed
+        relevance and ranking. The current prototype uses bundled demo values for
+        its ranking display and does not collect those events.
+      </p>
+      <p>
+        We do not use the current prototype for targeted advertising. If future
+        versions introduce a new purpose or materially different data use, this
+        policy will be updated and any required choices will be provided.
       </p>
 
-      <h2>Children's privacy</h2>
+      <h2 id="sharing">4. Disclosure and public information</h2>
       <p>
-        The current prototype does not knowingly collect personal information
-        from children. If you believe a child has provided personal information
-        to Sudasoog, contact us using the details below.
+        The current prototype does not transmit personal information to a Sudasoog
+        marketplace backend. If the planned backend is launched, access is intended
+        to work as follows, subject to the final deployed app and database policies:
+      </p>
+      <ul>
+        <li>
+          <strong>Public marketplace:</strong> active store profiles and live
+          product listings are designed to be visible to app users and may be
+          publicly accessible. Store name, business description, logo/cover,
+          business contact details, city, address, store coordinates, hours,
+          delivery information, product details, prices, images, and attributes may
+          therefore be exposed as part of a public storefront or listing.
+        </li>
+        <li>
+          <strong>Profiles and reviews:</strong> the planned database exposes
+          selected profile fields (account identifier, role, language, city, and
+          creation time) and approved review ratings/text for reading. Do not enter
+          information in a review or profile that you do not want shown to other
+          users. The final screens and database grants must be checked before
+          release.
+        </li>
+        <li>
+          <strong>Other users:</strong> conversation participants can access their
+          conversation and messages. Store owners can access their own store
+          records and intended store-level summaries. Some business contact details
+          are deliberately part of a public store listing.
+        </li>
+        <li>
+          <strong>Administrators:</strong> authorized Sudasoog administrators may
+          access information needed to review applications, payments, reports,
+          listings, accounts, and safety issues. The database design also permits
+          administrator access to operational records, including conversations and
+          messages.
+        </li>
+        <li>
+          <strong>Service providers:</strong> if the backend is activated, the
+          selected hosting, authentication, database, and storage providers would
+          process data to provide those services under their own terms. The
+          repository does not identify a production hosting region or a configured
+          storage provider. No payment processor is identified in the current
+          design.
+        </li>
+        <li>
+          <strong>Legal and safety needs:</strong> information may be disclosed if
+          required by applicable law or reasonably necessary to protect users,
+          investigate abuse, enforce terms, or respond to a valid legal request.
+        </li>
+      </ul>
+      <p>
+        We do not sell personal information. If a future feature lets you open a
+        phone, WhatsApp, map, or other external app, that service will handle
+        information you provide to it under its own privacy terms.
       </p>
 
-      <h2>Changes to this policy</h2>
+      <h2 id="location">5. Location and device permissions</h2>
       <p>
-        If the app's data practices change, this policy will be updated at this
-        URL before those changes are introduced. The effective date above will
-        also be revised.
+        The current app does not request the device's precise or approximate
+        location. Locations and coordinates shown in the prototype are static
+        sample data. The planned database contains coordinates and addresses for
+        stores, which a store owner may provide and which may appear publicly as
+        described above; this is not the same as collecting the buyer's live
+        device location.
       </p>
 
-      <h2>Contact</h2>
+      <h2 id="retention">6. Retention and deletion</h2>
       <p>
-        For privacy questions, contact
+        In the current prototype, the local layout-reload flag remains on the
+        device until app storage is cleared or the app is uninstalled. If you email
+        us, we use the message and return address to respond and handle the
+        inquiry; the email provider may retain it under its own policies.
+      </p>
+      <p>
+        The planned database migration does not set retention periods or implement
+        a complete account-deletion workflow. It also contains records, such as
+        messages, reports, reviews, and payment/credit history, that may need
+        deliberate handling when an account is closed. Those features are not
+        active in the current prototype. Before enabling them, the operator must
+        establish appropriate retention rules and an account-deletion process.
+        Applicable legal, fraud-prevention, dispute, or accounting obligations may
+        require some records to be retained where permitted by law.
+      </p>
+
+      <h2 id="choices">7. Your choices and privacy requests</h2>
+      <p>
+        You can remove the current app's locally stored flag by clearing app
+        storage or uninstalling. For questions or to request access, correction,
+        or deletion of information you have sent us by email, contact
+        <a href="mailto:sudasooog@gmail.com">sudasooog@gmail.com</a>.
+      </p>
+      <p>
+        The current prototype has no user account or server-side profile to access
+        or delete. Account controls for the planned marketplace backend are not
+        implemented in this version. If accounts are introduced, the policy and
+        in-app controls will describe how to submit and manage those requests.
+        Requests will be handled under applicable law, including any permitted
+        retention exceptions.
+      </p>
+
+      <h2 id="security">8. Security</h2>
+      <p>
+        The current app's layout flag is stored locally on the device. The
+        unlaunched database migration is designed with row-level access rules that
+        separate private profile information and limit some records to their
+        owner, conversation participants, store owner, or administrators. The
+        migration and any future storage rules must be applied, reviewed, and
+        tested in the actual production project before the backend is used. No
+        method of storage or transmission can be guaranteed completely secure.
+      </p>
+
+      <h2 id="third-parties">9. Third-party services and this website</h2>
+      <p>
+        Google Play and Android may process technical information when you install
+        or use the app under Google's and your device provider's own notices. Expo
+        update infrastructure may process technical information if updates are
+        configured for a release. The current app source does not integrate a
+        third-party advertising or analytics SDK.
+      </p>
+      <p>
+        This policy is hosted as a static page on GitHub Pages. GitHub may process
+        technical request information, such as the page requested, time of access,
+        browser information, and network address, to deliver and secure the site.
+        That website hosting is separate from the current app's local preference
+        storage and is governed by GitHub's own policies.
+      </p>
+
+      <h2 id="children">10. Children's privacy</h2>
+      <p>
+        The current prototype does not ask users to submit personal information.
+        We do not knowingly collect personal information from children through
+        this version. If you believe a child has sent personal information to us
+        by email, contact us so we can review the request.
+      </p>
+
+      <h2 id="changes">11. Changes and contact</h2>
+      <p>
+        We will update this page when the app's actual data practices change and
+        revise the effective date. Please check this page periodically, especially
+        before using a later version that introduces accounts or connected
+        marketplace features.
+      </p>
+      <p>
+        For privacy questions or requests, contact
         <a href="mailto:sudasooog@gmail.com">sudasooog@gmail.com</a>.
       </p>
     </main>
